@@ -9,14 +9,27 @@ A beautiful web application that transforms text descriptions into stunning AI-g
 
 ## ✨ Features
 
-- 🎨 **Text-to-Image Generation** - Transform any text prompt into beautiful images
-- ⚡ **Fast Generation** - Get results in 3-5 seconds using FLUX.1-schnell
+### Core Features
+- 🎨 **Text-to-Image Generation** - Transform any text prompt into beautiful images using FLUX.1-schnell
+- ⚡ **Fast Generation** - Get results in 3-5 seconds
 - 🎯 **High Quality** - Produces photorealistic and artistic images
-- 💡 **Example Prompts** - Built-in examples to get you started
-- 📥 **Download Images** - Save your generated images as PNG files
-- 🎭 **User-Friendly UI** - Clean, modern interface with gradient designs
-- 🔒 **Secure** - API tokens stored securely in environment variables
-- ⚠️ **Error Handling** - Comprehensive error messages and troubleshooting
+- 📥 **Download Images** - Save with timestamps
+
+### Advanced Features
+- 🎭 **9 Art Style Presets** - Choose from Photorealistic, Digital Art, Oil Painting, Watercolor, Anime, Cyberpunk, Fantasy Art, Sketch, and 3D Render
+- 🔢 **Batch Generation** - Generate 1-4 images at once with progress tracking
+- ✨ **Ultra Realistic Mode** - Automatic prompt enhancement for photorealistic results
+- 🎲 **Random Prompt Generator** - 12 creative example prompts
+- 🚫 **Negative Prompts** - Exclude unwanted elements from your images
+- 📐 **Multiple Image Sizes** - Square, Portrait, Landscape, and Large Square options
+- 📊 **Generation Statistics** - Track your image count and view recent history
+- 🖼️ **Image History Sidebar** - View last 3 of 10 generated images
+
+### UI/UX Features
+- 🎭 **Beautiful Gradient UI** - Glassmorphism effects and smooth animations
+- 💡 **Pro Tips** - Built-in prompting guide
+- 🔒 **Secure** - API tokens stored safely in environment variables
+- ⚠️ **Comprehensive Error Handling** - Detailed troubleshooting messages
 
 ## 🚀 Quick Start
 
@@ -30,8 +43,8 @@ A beautiful web application that transforms text descriptions into stunning AI-g
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/CodeCubCA/ai-image-generator-chace.git
-   cd ai-image-generator-chace
+   git clone https://github.com/Chace-codecub/AI-Image-Generator.git
+   cd AI-Image-Generator
    ```
 
 2. **Create a virtual environment (recommended):**
@@ -80,10 +93,39 @@ The app will open in your browser at `http://localhost:8501`
 
 ## 🎯 Usage
 
+### Basic Usage
 1. **Enter a prompt** - Describe the image you want to generate
 2. **Click "Generate Image"** - Wait 5-10 seconds for the AI to create your image
 3. **View your image** - The generated image will appear below
-4. **Download** - Click the download button to save your image
+4. **Download** - Click the download button to save your image with timestamp
+
+### Advanced Features
+
+#### Art Style Presets
+Select from 9 different art styles in the sidebar to automatically enhance your prompts:
+- **Photorealistic** - Professional photography quality
+- **Digital Art** - Trending on Artstation style
+- **Oil Painting** - Classical canvas texture
+- **Watercolor** - Soft, flowing paint
+- **Anime** - Manga/cel-shaded style
+- **Cyberpunk** - Neon-lit futuristic
+- **Fantasy Art** - Magical and ethereal
+- **Sketch** - Hand-drawn pencil style
+- **3D Render** - Cinema 4D quality
+
+#### Batch Generation
+- Use the slider in the sidebar to generate 1-4 images at once
+- Progress bar shows real-time generation status
+- All images displayed in a grid with individual download buttons
+
+#### Ultra Realistic Mode
+- Enable in the sidebar for automatic photorealistic enhancement
+- Adds quality boosters: "photorealistic, 8K UHD, highly detailed, professional photography"
+- Automatically filters out non-realistic styles via negative prompts
+
+#### Random Prompts
+- Click "🎲 Random Prompt" for creative inspiration
+- 12 different example prompts covering various themes and styles
 
 ### Example Prompts
 
@@ -119,13 +161,13 @@ The app will open in your browser at `http://localhost:8501`
 ### Project Structure
 
 ```
-ai-image-generator/
+AI-Image-Generator/
 ├── app.py                 # Main Streamlit application
 ├── requirements.txt       # Python dependencies
 ├── .env.example          # Template for environment variables
 ├── .gitignore            # Git ignore file
 ├── README.md             # This file
-└── img/                  # Screenshots folder (optional)
+└── img/                  # Screenshots folder
 ```
 
 ## ⚠️ Troubleshooting
@@ -177,7 +219,7 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 ## 👨‍💻 Author
 
 **Chace Liu**
-- GitHub: [@CodeCubCA](https://github.com/CodeCubCA)
+- GitHub: [@Chace-codecub](https://github.com/Chace-codecub)
 - Website: [chace.codecub.org](https://chace.codecub.org)
 
 ## 🙏 Acknowledgments
