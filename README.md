@@ -1,6 +1,6 @@
 # 🎨 AI Image Generator
 
-A beautiful web application that transforms text descriptions into stunning AI-generated images using HuggingFace's FLUX.1-schnell model and Streamlit.
+A beautiful web application that transforms text descriptions into stunning AI-generated images using HuggingFace's Stable Diffusion XL model and Streamlit.
 
 ![AI Image Generator](https://img.shields.io/badge/AI-Image%20Generator-purple?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.8+-blue?style=for-the-badge&logo=python)
@@ -10,20 +10,21 @@ A beautiful web application that transforms text descriptions into stunning AI-g
 ## ✨ Features
 
 ### Core Features
-- 🎨 **Text-to-Image Generation** - Transform any text prompt into beautiful images using FLUX.1-schnell
-- ⚡ **Fast Generation** - Get results in 3-5 seconds
+- 🎨 **Text-to-Image Generation** - Transform any text prompt into beautiful images using Stable Diffusion XL
+- ⚡ **Fast Generation** - Get results in seconds
 - 🎯 **High Quality** - Produces photorealistic and artistic images
 - 📥 **Download Images** - Save with timestamps
 
 ### Advanced Features
-- 🎭 **9 Art Style Presets** - Choose from Photorealistic, Digital Art, Oil Painting, Watercolor, Anime, Cyberpunk, Fantasy Art, Sketch, and 3D Render
+- 🎭 **8 Art Style Presets** - Choose from Anime, Realistic, Digital Art, Watercolor, Oil Painting, Cyberpunk, and Fantasy
+- 🔍 **Enhanced Prompt Preview** - See exactly what prompt will be sent to the AI before generating
 - 🔢 **Batch Generation** - Generate 1-4 images at once with progress tracking
 - ✨ **Ultra Realistic Mode** - Automatic prompt enhancement for photorealistic results
 - 🎲 **Random Prompt Generator** - 12 creative example prompts
 - 🚫 **Negative Prompts** - Exclude unwanted elements from your images
 - 📐 **Multiple Image Sizes** - Square, Portrait, Landscape, and Large Square options
 - 📊 **Generation Statistics** - Track your image count and view recent history
-- 🖼️ **Image History Sidebar** - View last 3 of 10 generated images
+- 🖼️ **Image History Gallery** - Full gallery with 3-column grid showing last 10 images with download and reuse buttons
 
 ### UI/UX Features
 - 🎭 **Beautiful Gradient UI** - Glassmorphism effects and smooth animations
@@ -102,16 +103,16 @@ The app will open in your browser at `http://localhost:8501`
 ### Advanced Features
 
 #### Art Style Presets
-Select from 9 different art styles in the sidebar to automatically enhance your prompts:
-- **Photorealistic** - Professional photography quality
-- **Digital Art** - Trending on Artstation style
-- **Oil Painting** - Classical canvas texture
-- **Watercolor** - Soft, flowing paint
-- **Anime** - Manga/cel-shaded style
-- **Cyberpunk** - Neon-lit futuristic
-- **Fantasy Art** - Magical and ethereal
-- **Sketch** - Hand-drawn pencil style
-- **3D Render** - Cinema 4D quality
+Select from 8 different art styles in the sidebar to automatically enhance your prompts:
+- **Anime** - Studio Ghibli inspired, vibrant, cel-shaded
+- **Realistic** - Professional photography quality, 8K resolution
+- **Digital Art** - Trending on Artstation, concept art style
+- **Watercolor** - Soft, flowing paint with delicate brush strokes
+- **Oil Painting** - Classical canvas texture, artistic masterpiece
+- **Cyberpunk** - Neon-lit futuristic, sci-fi atmosphere
+- **Fantasy** - Magical, enchanted, ethereal compositions
+
+Each style automatically adds specific keywords to optimize your image generation!
 
 #### Batch Generation
 - Use the slider in the sidebar to generate 1-4 images at once
@@ -147,7 +148,7 @@ Select from 9 different art styles in the sidebar to automatically enhance your 
 ### Technology Stack
 
 - **Frontend:** Streamlit
-- **AI Model:** black-forest-labs/FLUX.1-schnell
+- **AI Model:** stabilityai/stable-diffusion-xl-base-1.0 (Stable Diffusion XL)
 - **API:** HuggingFace Inference API
 - **Language:** Python 3.8+
 
@@ -198,14 +199,17 @@ AI-Image-Generator/
 You can change the model by editing the `MODEL_NAME` variable in `app.py`:
 
 ```python
-# Fast and high-quality (recommended)
-MODEL_NAME = "black-forest-labs/FLUX.1-schnell"
-
-# Stable Diffusion XL (high quality)
+# Stable Diffusion XL (current, high quality)
 MODEL_NAME = "stabilityai/stable-diffusion-xl-base-1.0"
+
+# FLUX.1-schnell (fast and high-quality, requires PRO subscription)
+MODEL_NAME = "black-forest-labs/FLUX.1-schnell"
 
 # Stable Diffusion v1.5 (classic, reliable)
 MODEL_NAME = "runwayml/stable-diffusion-v1-5"
+
+# Stable Diffusion 2.1 (improved quality)
+MODEL_NAME = "stabilityai/stable-diffusion-2-1"
 ```
 
 ## 📝 License
@@ -226,13 +230,14 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 - [HuggingFace](https://huggingface.co/) for the amazing Inference API
 - [Streamlit](https://streamlit.io/) for the beautiful web framework
-- [Black Forest Labs](https://huggingface.co/black-forest-labs) for the FLUX.1-schnell model
+- [Stability AI](https://stability.ai/) for the Stable Diffusion XL model
 
 ## 📚 Resources
 
 - [HuggingFace Documentation](https://huggingface.co/docs)
 - [Streamlit Documentation](https://docs.streamlit.io/)
-- [FLUX.1-schnell Model Card](https://huggingface.co/black-forest-labs/FLUX.1-schnell)
+- [Stable Diffusion XL Model Card](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0)
+- [HuggingFace Pricing](https://huggingface.co/pricing) - Upgrade for unlimited usage
 
 ---
 

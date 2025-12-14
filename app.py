@@ -10,7 +10,7 @@ load_dotenv()
 
 # Configuration
 HUGGINGFACE_TOKEN = os.getenv("HUGGINGFACE_TOKEN")
-MODEL_NAME = "black-forest-labs/FLUX.1-schnell"
+MODEL_NAME = "stabilityai/stable-diffusion-xl-base-1.0"
 
 # Page configuration
 st.set_page_config(
@@ -145,15 +145,13 @@ with st.sidebar:
     st.markdown("### 🎨 Art Style Presets")
     art_styles = {
         "None": "",
-        "Photorealistic": "photorealistic, 8K UHD, highly detailed, professional photography",
-        "Digital Art": "digital art, trending on artstation, highly detailed, vibrant colors",
-        "Oil Painting": "oil painting, classical art, brush strokes, artistic, canvas texture",
-        "Watercolor": "watercolor painting, soft colors, artistic, flowing paint",
-        "Anime": "anime style, manga, cel shaded, vibrant colors, detailed",
-        "Cyberpunk": "cyberpunk style, neon lights, futuristic, dark atmosphere, sci-fi",
-        "Fantasy Art": "fantasy art, magical, ethereal, highly detailed, epic composition",
-        "Sketch": "pencil sketch, hand drawn, artistic, black and white",
-        "3D Render": "3D render, octane render, cinema 4D, professional lighting"
+        "Anime": "anime style, vibrant colors, Studio Ghibli inspired, detailed illustration, cel shaded",
+        "Realistic": "photorealistic, highly detailed, 8K resolution, professional photography, sharp focus",
+        "Digital Art": "digital painting, artstation trending, concept art, highly detailed, vibrant colors",
+        "Watercolor": "watercolor painting, soft colors, artistic, flowing paint, delicate brush strokes",
+        "Oil Painting": "oil painting, classical art, textured brush strokes, canvas texture, artistic masterpiece",
+        "Cyberpunk": "cyberpunk style, neon lights, futuristic, sci-fi, dark atmosphere, high tech",
+        "Fantasy": "fantasy art, magical, enchanted, epic composition, ethereal, mystical atmosphere"
     }
 
     selected_style = st.selectbox(
@@ -161,6 +159,10 @@ with st.sidebar:
         options=list(art_styles.keys()),
         help="Automatically add style-specific keywords to your prompt"
     )
+
+    # Show what the style adds
+    if selected_style != "None":
+        st.info(f"✨ Style adds: {art_styles[selected_style]}")
 
     # Ultra Realistic Toggle
     st.markdown("### 🎯 Quality Boost")
@@ -221,9 +223,21 @@ with st.sidebar:
         st.session_state.image_history = []
 
     if st.session_state.image_history:
-        for idx, (img, prompt) in enumerate(reversed(st.session_state.image_history[-3:])):
-            with st.expander(f"Image {len(st.session_state.image_history) - idx}"):
+        # Show last 3 images in sidebar
+        for idx, img_data in enumerate(st.session_state.image_history[:3]):
+            # Handle both old tuple format and new dict format for backwards compatibility
+            if isinstance(img_data, dict):
+                img = img_data['image']
+                prompt = img_data['prompt']
+                style = img_data.get('style', 'None')
+            else:
+                img, prompt = img_data
+                style = 'None'
+
+            with st.expander(f"Image {idx + 1}"):
                 st.image(img, use_column_width=True)
+                if style != 'None':
+                    st.caption(f"🎨 {style}")
                 st.caption(prompt[:50] + "..." if len(prompt) > 50 else prompt)
     else:
         st.info("No images generated yet")
@@ -233,14 +247,15 @@ with st.sidebar:
     # Model Information
     with st.expander("ℹ️ Model Info"):
         st.markdown(f"""
-            **Model:** `FLUX.1-schnell`
+            **Model:** `Stable Diffusion XL`
 
-            Fast, high-quality text-to-image generation.
+            High-quality text-to-image generation with excellent detail.
 
             **Features:**
-            - 3-5 second generation
             - High quality outputs
+            - Great for all art styles
             - Free tier available
+            - Widely used and reliable
         """)
 
 # Model information (kept for backwards compatibility but hidden)
@@ -369,6 +384,22 @@ with st.expander("⚙️ Advanced Settings"):
         </div>
     """, unsafe_allow_html=True)
 
+# Preview enhanced prompt before generation
+if prompt.strip():
+    preview_prompt = prompt
+    if selected_style != "None":
+        preview_prompt = f"{prompt}, {art_styles[selected_style]}"
+    if ultra_realistic:
+        quality_boosters = "photorealistic, 8K UHD, highly detailed, professional photography"
+        preview_prompt = f"{preview_prompt}, {quality_boosters}"
+
+    if selected_style != "None" or ultra_realistic:
+        with st.expander("🔍 Preview Enhanced Prompt"):
+            st.markdown("**Your base prompt:**")
+            st.code(prompt, language="")
+            st.markdown("**Final prompt that will be sent to AI:**")
+            st.code(preview_prompt, language="")
+
 # Generate button
 col1, col2, col3 = st.columns([1, 2, 1])
 with col2:
@@ -457,10 +488,20 @@ if generate_button:
             st.session_state.generation_count += batch_count
 
             # Add to image history (keep last 10 images)
+            from datetime import datetime
             for img in generated_images:
-                st.session_state.image_history.append((img, prompt))
+                image_data = {
+                    'image': img,
+                    'prompt': prompt,
+                    'enhanced_prompt': enhanced_prompt,
+                    'style': selected_style,
+                    'timestamp': datetime.now()
+                }
+                st.session_state.image_history.insert(0, image_data)  # Most recent first
+
+            # Limit to 10 images
             if len(st.session_state.image_history) > 10:
-                st.session_state.image_history = st.session_state.image_history[-10:]
+                st.session_state.image_history = st.session_state.image_history[:10]
 
             # Success message
             st.markdown(f"""
@@ -583,11 +624,101 @@ elif 'generated_images' in st.session_state and st.session_state.generated_image
     # Display prompt used
     st.info(f"**Prompt:** {st.session_state.last_prompt}")
 
+# ==================== IMAGE HISTORY GALLERY ====================
+if st.session_state.image_history:
+    st.markdown("---")
+    st.markdown("## 🖼️ Image History Gallery")
+
+    # Gallery header with stats and controls
+    col_stats, col_clear = st.columns([3, 1])
+    with col_stats:
+        st.markdown(f"**Total Images:** {len(st.session_state.image_history)} / 10")
+    with col_clear:
+        if st.button("🗑️ Clear History", help="Delete all images from history"):
+            st.session_state.image_history = []
+            st.rerun()
+
+    st.markdown("---")
+
+    # Display images in grid (3 columns)
+    cols_per_row = 3
+    total_images = len(st.session_state.image_history)
+
+    for row_start in range(0, total_images, cols_per_row):
+        cols = st.columns(cols_per_row)
+
+        for col_idx in range(cols_per_row):
+            img_idx = row_start + col_idx
+
+            if img_idx < total_images:
+                img_data = st.session_state.image_history[img_idx]
+
+                # Handle both old tuple format and new dict format
+                if isinstance(img_data, dict):
+                    img = img_data['image']
+                    prompt = img_data['prompt']
+                    style = img_data.get('style', 'None')
+                    timestamp = img_data.get('timestamp')
+                else:
+                    img, prompt = img_data
+                    style = 'None'
+                    timestamp = None
+
+                with cols[col_idx]:
+                    # Display image
+                    st.image(img, use_column_width=True)
+
+                    # Image info
+                    st.markdown(f"**#{total_images - img_idx}**")
+
+                    # Style badge
+                    if style != 'None':
+                        st.markdown(f"🎨 **Style:** {style}")
+
+                    # Prompt (expandable if long)
+                    if len(prompt) > 60:
+                        with st.expander("📝 View Prompt"):
+                            st.text(prompt)
+                    else:
+                        st.caption(f"📝 {prompt}")
+
+                    # Timestamp
+                    if timestamp:
+                        time_str = timestamp.strftime("%I:%M %p")
+                        st.caption(f"⏰ {time_str}")
+
+                    # Action buttons
+                    btn_col1, btn_col2 = st.columns(2)
+
+                    with btn_col1:
+                        # Download button
+                        img_byte_arr = io.BytesIO()
+                        img.save(img_byte_arr, format='PNG')
+                        img_byte_arr_value = img_byte_arr.getvalue()
+
+                        timestamp_str = timestamp.strftime("%Y%m%d_%H%M%S") if timestamp else "image"
+                        st.download_button(
+                            label="📥 Download",
+                            data=img_byte_arr_value,
+                            file_name=f"ai_gen_{timestamp_str}_{img_idx}.png",
+                            mime="image/png",
+                            key=f"gallery_download_{img_idx}",
+                            use_container_width=True
+                        )
+
+                    with btn_col2:
+                        # Regenerate button
+                        if st.button("🔄 Reuse", key=f"gallery_regen_{img_idx}", help="Use this prompt again", use_container_width=True):
+                            st.session_state.current_prompt = prompt
+                            st.rerun()
+
+                    st.markdown("---")
+
 # Footer
 st.markdown("---")
 st.markdown("""
     <div style="text-align: center; color: #666; font-size: 0.9rem;">
-        <p>Powered by <strong>HuggingFace FLUX.1-schnell</strong> | Built with ❤️ using Streamlit</p>
+        <p>Powered by <strong>Stable Diffusion XL</strong> | Built with ❤️ using Streamlit</p>
         <p>Free tier includes rate limits. For unlimited access, upgrade to HuggingFace Pro.</p>
     </div>
 """, unsafe_allow_html=True)
